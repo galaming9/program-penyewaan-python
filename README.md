@@ -42,3 +42,37 @@ py penyewaan_kamera.py
    - `bonus = "Gratis SD Card 64GB" if lama >= 5 and pilih in (2, 3) else "Tidak ada"`: memberikan bonus hanya untuk Paket 2 & 3 dengan lama sewa minimal 5 hari.
    - `bayar = total - potongan`: total akhir yang harus dibayar penyewa.
 9. **Output struk (`print(f"...")`)** — Menampilkan ringkasan transaksi lengkap memakai *f-string*; penanda `{:,}` otomatis menambahkan pemisah ribuan pada angka rupiah.
+
+---
+
+## 2. Penjualan & Rental Gaming (PixelGear)
+
+File: `penjualan_rental_gaming.py`
+
+Aplikasi CLI Python singkat untuk 2 produk penjualan barang dan 1 layanan rental dengan tanggal transaksi otomatis dari sistem, satuan dinamis (`unit` / `hari`), serta satu rumus diskon bertingkat dari *dictionary*.
+
+### Daftar Produk & Ketentuan Promo
+
+1. **Headset Gaming** — `Rp 180,000` / `unit` (`>= 5` unit: diskon `8%`; `>= 15` unit: diskon `15%` + bonus **1 Stand Headset**)
+2. **Keyboard Mechanical** — `Rp 350,000` / `unit` (`>= 4` unit: diskon `6%`; `>= 10` unit: diskon `12%` + bonus **1 Keycap Puller**)
+3. **Sewa Console PS5** — `Rp 120,000` / `hari` (`>= 2` hari: diskon `10%`; `>= 5` hari: diskon `20%` + bonus **Gratis 1 Stik Tambahan**)
+
+### Cara Menjalankan
+
+```bash
+python penjualan_rental_gaming.py
+```
+
+Atau di Windows dengan Python Launcher:
+
+```bash
+py penjualan_rental_gaming.py
+```
+
+### Penjelasan Kode
+
+1. **`from datetime import datetime`** — Mengimpor `datetime` untuk mengambil tanggal transaksi hari ini secara otomatis (`datetime.now().strftime("%d-%m-%Y")`).
+2. **`produk = {...}`** — Dictionary yang memetakan nomor pilihan (`1`–`3`) ke tuple 8 elemen `(nama, satuan, harga, min1, d1, min2, d2, hadiah)` agar seluruh aturan harga, diskon, dan bonus terpusat di satu struktur.
+3. **`for k, v in produk.items():`** — Menampilkan seluruh katalog dengan perataan nama `{v[0]:<20}` dan format ribuan `{v[2]:,}`.
+4. **Input & Validasi (`nama`, `pilih`, `jumlah`)** — Membaca nama pelanggan dan pilihan produk; jika pilihan tidak ada di `produk`, program berhenti dengan `exit()`. Setelah *unpacking*, prompt input otomatis menyesuaikan satuan (`unit` atau `hari`) dan menolak angka `<= 0`.
+5. **Perhitungan & Struk** — Menghitung `total = harga * jumlah`, memilih tier diskon (`d2`, `d1`, atau `0`), potongan bulat `total * diskon // 100`, bonus saat `jumlah >= min2`, serta `bayar = total - potongan`, lalu mencetak struk memakai *f-string*.
